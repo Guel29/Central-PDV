@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart PDV Alarme</title>
+  <meta name="description" content="Alarme de urgência no celular avisando imediatamente quando um caixa precisa de liberação.">
+  <meta name="theme-color" content="#080d14">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PDV Alarme">
+  <link rel="manifest" href="/alarm-manifest.json">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/alarm.js" defer></script>
+</head>
+<body>
+  <header>
+    <div>
+      <small>SOMENTE ALARME DE URGÊNCIA · CELULAR</small>
+      <h1>SMART <span>PDV</span> ALARME</h1>
+    </div>
+    <div class="header-right">
+      <span id="connection">Conectando...</span>
+      <button id="pwa-install-btn" type="button" class="accent" hidden>Instalar no Celular</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="alarm-workspace">
+      <div id="alarm-hero" class="alarm-hero">
+        <h2 id="hero-title">Conectando à Central...</h2>
+        <p id="hero-subtitle">Este celular fica conectado recebendo o alarme de urgência assim que um caixa precisar de liberação.</p>
+        <button id="arm-alarm-btn" type="button" class="primary big-btn">ATIVAR ALARME DE URGÊNCIA</button>
+        <p id="background-status" style="margin:12px 0 0;font-size:12px;color:#8ea9c4"></p>
+        <div id="pending-list" class="alarm-pending-list"></div>
+      </div>
+
+      <div id="pdv-summary-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px"></div>
+    </section>
+
+    <dialog id="install-guide-dialog" class="compact-dialog">
+      <div class="toolbar">
+        <h2 id="install-guide-title">Instalar no Celular</h2>
+        <button id="install-guide-close" type="button">Fechar</button>
+      </div>
+      <p id="install-guide-body" style="font-size:14px;line-height:1.7;color:#dcecff;margin-top:12px"></p>
+    </dialog>
+  </main>
+
+  <audio id="alarm-player" loop playsinline preload="auto" aria-hidden="true"></audio>
+
+  <div id="offline-banner" class="offline-banner" hidden>
+    Sem conexão com a rede — reconectando automaticamente...
+  </div>
+</body>
+</html>

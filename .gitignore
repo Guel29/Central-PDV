@@ -1,11 +1,5 @@
-__pycache__/
-.pytest_cache/
-.venv/
-build/
+node_modules/
 dist/
-*.spec
-*.egg-info/
-diagnostics/bin/
-diagnostics/obj/
-diagnostics/dist/
-diagnostics/SmartPDV-Input-Diagnostic.zip
+.env
+.env.local
+*.log

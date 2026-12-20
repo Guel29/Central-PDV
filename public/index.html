@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SmartCentral — Smart PDV Control</title>
+  <meta name="description" content="Painel central e alarme multi-dispositivo para liberação remota de PDVs em outros computadores e celulares.">
+  <meta property="og:title" content="SmartCentral — Smart PDV Control">
+  <meta property="og:description" content="Painel central e alarme multi-dispositivo para liberação remota de PDVs em outros computadores e celulares.">
+  <meta name="theme-color" content="#080d14">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SmartPDV">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/timed-keys.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div>
+      <small>MULTI-POSTO · CENTRAL DE LIBERAÇÃO</small>
+      <h1>SMART <span>PDV</span> CONTROL</h1>
+    </div>
+    <div class="header-right">
+      <input id="station-name-input" type="text" maxlength="32" aria-label="Nome deste computador" placeholder="Nome deste computador" style="width:170px;margin:0;padding:7px 10px;font-size:12px">
+      <span id="connection">Conectando à Central...</span>
+      <button id="pwa-install-btn" type="button" class="accent" hidden>Instalar App</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="workspace">
+      <div id="status-toast" class="status-toast" hidden role="status"></div>
+
+      <nav class="toolbar-bar">
+        <strong id="summary">Conectando aos PDVs...</strong>
+        <button id="audio" type="button" class="primary">Ativar campainha</button>
+        <button id="connect-device" type="button" class="accent">Conectar outro PC / Celular</button>
+      </nav>
+
+      <div class="stations-bar" id="stations-bar">
+        <span class="label-title">Aparelhos conectados:</span>
+        <span id="stations-list">Conectando...</span>
+      </div>
+
+      <p class="legend">● Amarelo: disponível · ● Verde: liberação pendente · ● Azul: atendimento · ● Cinza: offline</p>
+      <div id="cards"></div>
+    </section>
+
+    <!-- Direct QR Code / Link Modal for Another PC or Mobile Phone -->
+    <dialog id="connect-dialog" class="compact-dialog">
+      <div class="toolbar">
+        <h2>Conectar Outro PC ou Celular</h2>
+        <button id="connect-close" type="button">Fechar</button>
+      </div>
+      <p>No computador, abre o painel de liberação com <strong>campainha fina</strong>. No celular, abre <strong>somente o alarme de urgência</strong> avisando qual PDV precisa de liberação.</p>
+      <label>Tipo de aparelho
+        <select id="qr-mode">
+          <option value="mobile">Celular (Somente Alarme de Urgência)</option>
+          <option value="desktop">Outro Computador (Liberação + Campainha Fina)</option>
+          <option value="tray">PC com Caixa de Som (Ícone junto ao Relógio do Windows)</option>
+        </select>
+      </label>
+      <div id="tray-download-box" class="qr-box" hidden>
+        <p style="margin:0;text-align:center;color:#dcecff;font-size:13px;line-height:1.6">
+          Baixe e dê dois cliques no computador que tem a caixa de som.<br>
+          Ele fica escondido como um <strong>sino junto ao relógio do Windows</strong>, inicia sozinho com o PC e toca a campainha fina sempre que um PDV chamar.
+        </p>
+        <a id="tray-download-btn" href="/download/alarme-pc" download="Instalar-Alarme-SmartPDV.cmd" style="text-decoration:none;width:100%;max-width:340px">
+          <button type="button" class="primary" style="width:100%;padding:13px 16px;font-size:14px">Baixar Alarme para o Relógio do Windows</button>
+        </a>
+      </div>
+      <div id="qr-result" class="qr-box">
+        <img id="qr-img" alt="QR Code para abrir em outro aparelho">
+        <div class="url-row">
+          <input id="qr-url" type="text" readonly>
+          <button id="copy-qr-url" type="button">Copiar link</button>
+        </div>
+        <p id="qr-preview-note" hidden style="color:#ffd479;font-size:12px;margin:4px 0 0;text-align:center"></p>
+        <div id="qr-lan-list" class="lan-list"></div>
+      </div>
+    </dialog>
+
+    <!-- iOS Safari Install Instructions Dialog -->
+    <dialog id="ios-install-dialog" class="compact-dialog">
+      <div class="toolbar">
+        <h2>Instalar no iPhone / iPad</h2>
+        <button id="ios-install-close" type="button">Fechar</button>
+      </div>
+      <p style="font-size:14px;line-height:1.6;color:#dcecff;margin-top:12px">
+        1. Toque no botão <strong>Compartilhar</strong> na barra do Safari.<br>
+        2. Role para baixo e toque em <strong>Adicionar à Tela de Início</strong>.<br>
+        3. Abra o ícone <strong>SmartPDV</strong> e toque para ativar o alarme.
+      </p>
+    </dialog>
+
+    <!-- Remote PDV Control Dialog -->
+    <dialog id="remote">
+      <div id="remote-content">
+        <div class="toolbar">
+          <h2 id="remote-title"></h2>
+          <button id="windows-key" type="button">Windows no PDV</button>
+          <select id="switch" aria-label="Alternar PDV"></select>
+          <button id="fullscreen" type="button">Tela cheia</button>
+          <button id="close" type="button" class="danger">Encerrar atendimento</button>
+        </div>
+        <p id="agent-version" role="status"></p>
+        <p id="input-status" role="status">Entrada remota: aguardando teclado</p>
+        <p id="control-help">Clique na imagem para enviar teclado e mouse · Esc no PDV; na tela cheia, o navegador pode sair</p>
+        <img id="screen" tabindex="0" draggable="false" alt="Tela remota do PDV">
+      </div>
+    </dialog>
+  </main>
+
+  <div id="offline-banner" class="offline-banner" hidden>
+    Sem conexão com a rede — aguardando reconexão automática com a Central.
+  </div>
+
+  <footer>SMART PDV CONTROL / Liberação multi-computador e alarme de urgência em celulares</footer>
+</body>
+</html>

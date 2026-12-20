@@ -1,0 +1,39 @@
+name: Build Android Alarm APK
+
+on:
+  push:
+    paths:
+      - 'android-alarm/**'
+      - '.github/workflows/android-alarm-apk.yml'
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Compile SmartPDV-Alarme.apk
+        working-directory: android-alarm
+        run: gradle assembleDebug
+
+      - name: Rename APK
+        run: cp android-alarm/app/build/outputs/apk/debug/app-debug.apk SmartPDV-Alarme.apk
+
+      - name: Upload SmartPDV-Alarme.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmartPDV-Alarme-APK
+          path: SmartPDV-Alarme.apk

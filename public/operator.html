@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Agent PDV — laboratório</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/dev/panel.js" defer></script>
+  <script src="/dev/reload.js" defer></script>
+</head>
+<body>
+  <header>
+    <div>
+      <small>LABORATÓRIO LOCAL · OPERADOR</small>
+      <h1>AGENT <span>PDV</span> SIMULADO</h1>
+    </div>
+    <div class="header-right">
+      <a href="/alarm" target="_blank" rel="noopener">Abrir Alarme / Celular ↗</a>
+      <a href="/" target="_blank" rel="noopener">Abrir Central ↗</a>
+    </div>
+  </header>
+  <main>
+    <aside class="dev-banner">
+      <div>SIMULAÇÃO EXPLÍCITA: os Agents usam o protocolo real via WebSocket. Acione F11 aqui para testar a liberação (Código + Senha do VRPDV) e o alarme em outros computadores e celulares.</div>
+    </aside>
+    <section id="op-workspace">
+      <p>Abra esta página, a Central e o Modo Alarme lado a lado. Acione um chamado F11 aqui para ver o alarme tocar em todos os aparelhos conectados.</p>
+      <div id="operators"></div>
+      <p id="operator-message" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

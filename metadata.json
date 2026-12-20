@@ -1,0 +1,5 @@
+{
+  "name": "SmartCentral — Smart PDV Control",
+  "description": "Painel central de monitoramento e atendimento remoto de PDVs com laboratório de Agents simulados em tempo real.",
+  "requestFramePermissions": []
+}

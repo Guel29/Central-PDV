@@ -1,0 +1,28 @@
+{
+  "name": "smart-pdv-control",
+  "version": "1.0.11",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@types/qrcode": "^1.5.6",
+    "@types/web-push": "^3.6.4",
+    "express": "^4.21.2",
+    "jpeg-js": "^0.4.4",
+    "qrcode": "^1.5.4",
+    "web-push": "^4.0.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "@types/ws": "^8.5.13",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
